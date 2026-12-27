@@ -275,7 +275,7 @@
 (function(){
 var GH='https://github.com/trypartylol-max/';
 var T={
-en:{dir:"ltr",nav:["Projects","What I learned","How I build","Toolkit","Contact"],place:"Tel Aviv",open:"Open to junior AI / automation roles",
+en:{dir:"ltr",nav:["Projects","What I learned","Toolkit","How I build","Contact"],place:"Tel Aviv",open:"Open to junior AI / automation roles",
  h1:"I learn by building: <em>apps and automations for real problems.</em>",lead:"I'm David. In 2026 I went from zero to shipping real apps, built with AI.",exp:"Explore projects ↓",
  cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, my habit tracker: one day going from C to S.",
  projT:"Projects",projS:"All of them are apps I use. The screens show sample data.",
@@ -290,7 +290,7 @@ en:{dir:"ltr",nav:["Projects","What I learned","How I build","Toolkit","Contact"
  toolT:"Toolkit",toolS:"Each one with the place where I used it.",see:"See it",
  conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or want to know how something here was built, write to me.",mail:"Email me",loc:"Tel Aviv, Israel. English, Hebrew, Spanish",upd:"Last updated: December 2026",
  ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."]},
-es:{dir:"ltr",nav:["Proyectos","Lo que aprendí","Cómo construyo","Herramientas","Contacto"],place:"Tel Aviv",open:"Busco roles junior de IA / automatización",
+es:{dir:"ltr",nav:["Proyectos","Lo que aprendí","Herramientas","Cómo construyo","Contacto"],place:"Tel Aviv",open:"Busco roles junior de IA / automatización",
  h1:"Aprendo construyendo: <em>apps y automatizaciones para problemas reales.</em>",lead:"Soy David. En 2026 pasé de cero a publicar apps de verdad, hechas con IA.",exp:"Ver proyectos ↓",
  cv:"Descargar CV (inglés)",cvf:"cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, mi tracker de hábitos: un día que sube de C a S.",
  projT:"Proyectos",projS:"Son apps que uso. Las pantallas muestran datos de ejemplo.",
@@ -305,7 +305,7 @@ es:{dir:"ltr",nav:["Proyectos","Lo que aprendí","Cómo construyo","Herramientas
  toolT:"Herramientas",toolS:"Cada una con el lugar donde la usé.",see:"Ver",
  conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres saber cómo construí algo de aquí, escríbeme.",mail:"Escríbeme",loc:"Tel Aviv, Israel. Inglés, hebreo, español",upd:"Actualizado: diciembre 2026",
  ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."]},
-he:{dir:"rtl",nav:["פרויקטים","מה למדתי","איך אני בונה","כלים","יצירת קשר"],place:"תל אביב",open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
+he:{dir:"rtl",nav:["פרויקטים","מה למדתי","כלים","איך אני בונה","יצירת קשר"],place:"תל אביב",open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
  h1:"אני לומד תוך כדי בנייה: <em>אפליקציות ואוטומציות לבעיות אמיתיות.</em>",lead:"אני דויד. ב־2026 עברתי מאפס לאפליקציות אמיתיות באוויר, שבניתי עם AI.",exp:"לפרויקטים ↓",
  cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stage:"SHAAH, אפליקציית ההרגלים שלי: יום אחד שעולה מ־C ל־S.",
  projT:"פרויקטים",projS:"אלה אפליקציות שאני משתמש בהן. במסכים מוצגים נתונים לדוגמה.",
@@ -394,7 +394,7 @@ function num(s){var m=s.match(/^(\D*)(\d+)\s+([^,]+)/);return '<em><bdi dir="ltr
 function fig(src,w,h,c){return '<figure><img src="img/'+src+'.jpg" alt="" loading="lazy" width="'+w+'" height="'+h+'"><figcaption>'+c+'</figcaption></figure>'}
 function render(l){
  var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
- var ids=['projects','learn','build','toolkit','contact'],links=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'});
+ var ids=['projects','learn','toolkit','build','contact'],links=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'});
  var o='<nav><div class="brand">DAF<span>·</span>HQ</div><div class="navr"><div class="links">'+links.join('')+'</div><div class="lang">'+['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'" aria-pressed="'+(k===l)+'">'+({en:'EN',he:'עב',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
  o+='<div class="mnav">'+[0,1,4].map(function(i){return links[i]}).join('')+'</div>';
  o+='<header><div><div class="me"><img src="img/david.jpg" alt="David Lerner" width="320" height="320"><p>'+t.place+'<br><span class="open">'+t.open+'</span></p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.exp+'</a><a class="btn sec sm" href="'+t.cvf+'" download>'+t.cv+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">GitHub</a></div></div>'+
@@ -413,11 +413,11 @@ var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
  o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+'</p><div class="mile" role="tablist" aria-labelledby="learn">'+t.le.map(function(x,i){return '<button type="button" role="tab" id="mt'+i+'" aria-controls="mp'+i+'">'+num(x[3])+'<i></i><small>'+x[0]+'</small><b>'+x[1]+'</b></button>'}).join('')+'</div><div class="mpan">'+t.le.map(function(x,i){return '<div class="les" role="tabpanel" id="mp'+i+'" aria-labelledby="mt'+i+'"><div><p class="mlead">'+x[2]+'</p><p>'+x[4]+'</p><p class="mfoot">'+(x[3].indexOf(',')>0?'<em>'+x[3]+'</em>':'')+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</p></div><div class="mles"><b>'+t.lesson.replace(':','')+'</b><p>'+x[5]+'</p></div></div>'}).join('')+'</div>';
  var pr=function(n){return n?'<a href="'+GH+'shaah/pull/'+n+'" rel="noopener">'+nb.pr+' #'+n+'</a>':''};
  var med={work:'<ol class="wstrip">'+nb.wv.map(function(x,i){return '<li><img src="img/work-'+(i+1)+'.jpg" alt="" loading="lazy" width="'+H[i][0]+'" height="'+H[i][1]+'"><p><b>'+(i+1)+'</b>'+x[0]+'<i>'+x[1]+'</i></p></li>'}).join('')+'</ol>',demo:'<div class="one"><img src="img/shaah-today.jpg" alt="" loading="lazy" width="780" height="1480"></div>'};
+ o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p>'+Object.keys(TC).map(function(c){var it=G.filter(function(g){return GT[g[0]][0]===c});return '<div class="tg" style="--c:'+TC[c][0]+'"><h3><i></i>'+TC[c][1][l]+'</h3><ul class="tgl">'+it.map(function(g){return '<li><div class="lg">'+GT[g[0]][1].map(ico).join('')+'</div><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span>'+(g[2]?'<a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+' →</a>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
  o+='<h2 id="build">'+t.chT+'</h2><p class="sub">'+nb.sub+'</p>';o+='<div class="fin"><h3>'+nb.fT+'</h3><div class="ba">'+fig('shaah-may',804,1004,nb.may)+fig('shaah-now',804,1004,nb.now)+'</div><p>'+nb.res+'</p></div>';o+='<div class="nums">'+nb.st.map(function(x){return '<div><b><bdi dir="ltr">'+x[0]+'</bdi></b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
  o+='<h3 class="bh3">'+nb.mT+'</h3><ol class="meth">'+nb.m.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ol>';
  o+='<ol class="tl">'+nb.tl.map(function(x,i){return '<li><time>'+x[0]+'</time><h3>'+x[1]+'</h3><p class="wh">'+x[2]+'</p>'+(med[x[6]]||'')+(x[3]?'<p class="rq"><small>'+nb.ask+'</small><bdi dir="ltr">“'+x[3]+'”</bdi>'+pr(x[4])+'</p>':'')+(x[5]?'<p class="ls"><small>'+nb.lsn+'</small>'+x[5]+'</p>':'')+'</li>'}).join('')+'</ol>';
  
- o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p>'+Object.keys(TC).map(function(c){var it=G.filter(function(g){return GT[g[0]][0]===c});return '<div class="tg" style="--c:'+TC[c][0]+'"><h3><i></i>'+TC[c][1][l]+'</h3><ul class="tgl">'+it.map(function(g){return '<li><div class="lg">'+GT[g[0]][1].map(ico).join('')+'</div><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span>'+(g[2]?'<a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+' →</a>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
  o+='<h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p>'+t.conP+'</p><ul class="cl"><li><a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li><a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>'+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://www.linkedin.com/in/david-lerner-ai/" rel="noopener">LinkedIn</a><a class="btn sec" href="'+t.cvf+'" download>'+t.cv+'</a></div></div>';
  var cs=null;try{cs=localStorage.getItem('consent')}catch(e){}
  if(false)o+='<div id="consent" role="dialog" aria-label="'+t.ck[0]+'"><p title="'+t.ck[3]+'">'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied">'+t.ck[2]+'</button></div></div>';
