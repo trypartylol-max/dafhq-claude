@@ -245,6 +245,12 @@
   @media (min-width:1340px){.feat{grid-template-columns:minmax(0,440px) 390px 250px;gap:clamp(36px,3.6vw,64px)}.dn{grid-column:auto;position:relative;height:740px;margin:0}.dnt{position:absolute;top:-42px}
     .dn ol{display:block}.dn li{position:absolute;top:var(--y);transform:translateY(-50%);inset-inline-start:0;width:100%}
     .dn li::after{content:"";position:absolute;top:12px;inset-inline-end:100%;width:calc(clamp(36px,3.6vw,64px) + 8px);height:2px;background:var(--accent);opacity:.7}}
+  /* claude: una franja de color suave por sección */
+  .band{--b:var(--bg);position:relative;margin-top:96px;padding:64px 0 80px;background:var(--b);box-shadow:0 0 0 100vmax var(--b),0 -1px 0 100vmax var(--line);clip-path:inset(-1px -100vmax 0 -100vmax)}
+  .band>h2,.band>h2:not(#projects){margin-top:0;padding-top:0;border-top:0}
+  .b0{--b:#0a0b17}.b1{--b:#0c0a19}.b2{--b:#08101b}.b3{--b:#091214}.b4{--b:#0d0b15}
+  .band+.band{margin-top:0}.band+footer{margin-top:0;padding-top:48px}
+  @media (min-width:1000px){.band{margin-top:140px;padding:110px 0 130px}.band+.band{margin-top:0}}
 </style>
 </head>
 <body>
@@ -401,6 +407,8 @@ var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
  if(false)o+='<div id="consent" role="dialog" aria-label="'+t.ck[0]+'"><p title="'+t.ck[3]+'">'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied">'+t.ck[2]+'</button></div></div>';
  o+='<footer><span>© 2026 DAF HQ, David Apps Factory</span><span>'+t.upd+'</span></footer>';
  document.getElementById('app').innerHTML=o;
+ // Cada sección va en su propia franja de color, de borde a borde.
+ var ap=document.getElementById('app'),cur=null,tn=0;[].slice.call(ap.children).forEach(function(n){if(n.tagName==='H2'){cur=document.createElement('section');cur.className='band b'+(tn++);ap.insertBefore(cur,n)}if(n.tagName==='FOOTER')cur=null;if(cur&&n!==cur)cur.appendChild(n)});
  var each=function(q,f){Array.prototype.forEach.call(document.querySelectorAll(q),f)};
  document.getElementById('go').onclick=function(){var f=document.createElement('iframe');f.src='https://trypartylol-max.github.io/shaah/?demo';f.title='SHAAH';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');var L=document.getElementById('live');L.querySelector('.go').remove();L.querySelector('img').replaceWith(f);f.focus()};
  // Los videos solo corren a la vista, y no solos si la persona pidió menos movimiento.
